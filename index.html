@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCM & The Engineering Dream — India's Education Psyche</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;600&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-saffron: #E55A00;
+    --ink: #0D0D0D;
+    --cream: #F5F0E8;
+    --khaki: #C8A96E;
+    --muted: #6B5E4C;
+    --white: #FAFAF7;
+    --accent-blue: #1B3A6B;
+    --accent-red: #C41E3A;
+    --light-rule: rgba(200,169,110,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--ink);
+    color: var(--cream);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--saffron);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+
+  /* ── SLIDE CONTAINER ── */
+  .presentation {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5vw;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(30px);
+    overflow: hidden;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  /* ── BACKGROUND TEXTURES ── */
+  .slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8A96E' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  /* ── SLIDE NUMBER ── */
+  .slide-num {
+    position: fixed;
+    bottom: 2rem;
+    right: 2.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    z-index: 100;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--saffron);
+    transition: width 0.5s ease;
+    z-index: 1000;
+  }
+
+  /* ── NAV DOTS ── */
+  .nav-dots {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .dot.active { background: var(--saffron); transform: scale(1.4); }
+
+  /* ── NAV ARROWS ── */
+  .nav-arrows {
+    position: fixed;
+    bottom: 1.8rem;
+    right: 6rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 100;
+  }
+
+  .arrow-btn {
+    background: none;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .arrow-btn:hover {
+    border-color: var(--saffron);
+    color: var(--saffron);
+  }
+
+  /* ══════════════════════════════
+     SLIDE 1 — TITLE
+  ══════════════════════════════ */
+  #s1 {
+    background: var(--ink);
+    align-items: flex-start;
+  }
+
+  .s1-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  .s1-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 800px;
+    animation: fadeUp 0.8s 0.4s both;
+  }
+
+  .s1-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .s1-sub {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.6s both;
+  }
+
+  .s1-rule {
+    width: 60px; height: 3px;
+    background: var(--saffron);
+    margin-bottom: 2rem;
+    animation: expandW 0.8s 0.3s both;
+  }
+
+  .s1-formula {
+    position: absolute;
+    right: 5vw; bottom: 15vh;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    color: rgba(255,107,0,0.06);
+    letter-spacing: -0.02em;
+    animation: fadeIn 1s 0.8s both;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 2 — THE FUNNEL
+  ══════════════════════════════ */
+  #s2 { background: #0A0A0A; }
+
+  .slide-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .slide-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+  }
+
+  .funnel-wrap {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .funnel-svg { flex: 0 0 auto; }
+
+  .funnel-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .stat-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--saffron);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 240px;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 3 — THE PSYCHE
+  ══════════════════════════════ */
+  #s3 { background: #0E0A05; }
+
+  .psyche-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .psyche-card {
+    border: 1px solid var(--light-rule);
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .psyche-card:hover { border-color: var(--saffron); }
+
+  .psyche-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -0.3rem; right: 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(255,107,0,0.07);
+    font-weight: 900;
+    pointer-events: none;
+  }
+
+  .card-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-body {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 4 — HISTORICAL ROOTS
+  ══════════════════════════════ */
+  #s4 { background: #060910; }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 1rem;
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--saffron), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 0 0 1.8rem 0;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.9rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    background: var(--saffron);
+    border-radius: 50%;
+  }
+
+  .tl-year {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--saffron);
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-text {
+    font-size: 0.75rem;
+    color: var(--cream);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .tl-text span { color: var(--khaki); font-style: italic; }
+
+  /* ══════════════════════════════
+     SLIDE 5 — JEE AS GATEKEEPER
+  ══════════════════════════════ */
+  #s5 { background: #0D0508; }
+
+  .jee-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+
+  .jee-left p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+
+  .jee-left p strong { color: var(--cream); }
+
+  .jee-right { display: flex; flex-direction: column; gap: 1rem; }
+
+  .ratio-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .ratio-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .ratio-track {
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .ratio-fill {
+    height: 100%;
+    background: var(--saffron);
+    border-radius: 3px;
+    transition: width 1s 0.5s ease;
+  }
+
+  .ratio-val {
+    font-size: 0.65rem;
+    color: var(--saffron);
+    text-align: right;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 6 — WHAT IS IGNORED
+  ══════════════════════════════ */
+  #s6 { background: #06090E; }
+
+  .ignored-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .ignored-item {
+    border-top: 2px solid var(--light-rule);
+    padding-top: 1rem;
+    transition: border-color 0.3s;
+  }
+
+  .ignored-item:hover { border-color: var(--saffron); }
+
+  .ignored-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .ignored-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .ignored-desc {
+    font-size: 0.68rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 7 — COLONIAL ARGUMENT
+  ══════════════════════════════ */
+  #s7 { background: #080A06; }
+
+  .pullquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.9rem);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    border-left: 3px solid var(--saffron);
+    padding-left: 2rem;
+    margin: 1.5rem 0;
+    max-width: 680px;
+  }
+
+  .pullquote cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.65rem;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .s7-body {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 620px;
+    margin-top: 1rem;
+  }
+
+  .s7-body strong { color: var(--cream); }
+
+  /* ══════════════════════════════
+     SLIDE 8 — VALIDITY ARGUED
+  ══════════════════════════════ */
+  #s8 { background: #0A090D; }
+
+  .debate-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .debate-col-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--light-rule);
+  }
+
+  .for-label { color: #4CAF50; }
+  .against-label { color: var(--accent-red); }
+
+  .debate-point {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding: 0.6rem 0;
+    border-bottom: 1px dotted rgba(200,169,110,0.1);
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .debate-point .mark { flex-shrink: 0; }
+  .for-mark { color: #4CAF50; }
+  .against-mark { color: var(--accent-red); }
+
+  /* ══════════════════════════════
+     SLIDE 9 — THE BROKEN PROMISE
+  ══════════════════════════════ */
+  #s9 { background: #0D0808; }
+
+  .data-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .data-percent {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--saffron);
+    flex-shrink: 0;
+    width: 120px;
+    text-align: right;
+    line-height: 1;
+  }
+
+  .data-desc {
+    font-size: 0.73rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .data-desc strong { color: var(--cream); }
+
+  .s9-footnote {
+    font-size: 0.6rem;
+    color: rgba(107,94,76,0.5);
+    margin-top: 1.5rem;
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 10 — CONCLUSION
+  ══════════════════════════════ */
+  #s10 {
+    background: var(--ink);
+    align-items: flex-start;
+  }
+
+  .conclusion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 1.5rem;
+  }
+
+  .conclusion-left p {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 0.8rem;
+  }
+
+  .conclusion-left p strong { color: var(--cream); }
+
+  .conclusion-manifesto {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    border: 1px solid var(--light-rule);
+    padding: 1.5rem;
+  }
+
+  .conclusion-manifesto em { color: var(--saffron); font-style: normal; }
+
+  .manifesto-sig {
+    margin-top: 1rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+  }
+
+  .s10-formula {
+    position: absolute;
+    right: 3vw; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    color: rgba(255,107,0,0.04);
+    pointer-events: none;
+    line-height: 1;
+    writing-mode: vertical-rl;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes expandW {
+    from { width: 0; }
+    to { width: 60px; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .psyche-grid, .jee-layout, .debate-cols, .conclusion-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .ignored-grid { grid-template-columns: 1fr 1fr; }
+    .funnel-wrap { flex-direction: column; }
+    .s10-formula { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation" id="pres">
+
+  <!-- ── SLIDE 1: TITLE ── -->
+  <div class="slide active" id="s1">
+    <div class="s1-eyebrow">A CRITICAL EXAMINATION · INDIA · ENGINEERING EDUCATION</div>
+    <div class="s1-rule"></div>
+    <h1 class="s1-title">
+      When <em>Physics, Chemistry &amp; Maths</em><br>became the arbiter<br>of an entire nation's future.
+    </h1>
+    <p class="s1-sub">
+      How mere analytical and conceptual proficiency in PCM came to define — and confine — the career destinies of millions of Indian students pursuing engineering education.
+    </p>
+    <div class="s1-formula">PCM</div>
+  </div>
+
+  <!-- ── SLIDE 2: THE FUNNEL ── -->
+  <div class="slide" id="s2">
+    <div class="slide-label">Slide 02 — The Scale of Determination</div>
+    <h2 class="slide-heading">One formula, millions filtered.</h2>
+    <div class="funnel-wrap">
+      <svg class="funnel-svg" width="180" height="280" viewBox="0 0 180 280">
+        <defs>
+          <linearGradient id="fgr" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.2"/>
+          </linearGradient>
+        </defs>
+        <polygon points="10,0 170,0 130,60 50,60" fill="url(#fgr)" opacity="0.9"/>
+        <text x="90" y="38" text-anchor="middle" font-size="10" fill="#FFF" font-family="IBM Plex Mono">~1.3M Aspirants/yr</text>
+        <polygon points="50,68 130,68 110,128 70,128" fill="url(#fgr)" opacity="0.7"/>
+        <text x="90" y="102" text-anchor="middle" font-size="9" fill="#FFF" font-family="IBM Plex Mono">Qualify JEE Main</text>
+        <polygon points="70,136 110,136 100,196 80,196" fill="url(#fgr)" opacity="0.5"/>
+        <text x="90" y="170" text-anchor="middle" font-size="9" fill="#FFF" font-family="IBM Plex Mono">JEE Advanced</text>
+        <polygon points="80,204 100,204 95,264 85,264" fill="url(#fgr)" opacity="0.3"/>
+        <text x="90" y="240" text-anchor="middle" font-size="8" fill="#FF6B00" font-family="IBM Plex Mono" font-weight="bold">IIT Seats</text>
+        <!-- connectors -->
+        <line x1="90" y1="60" x2="90" y2="68" stroke="#FF6B00" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="90" y1="128" x2="90" y2="136" stroke="#FF6B00" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="90" y1="196" x2="90" y2="204" stroke="#FF6B00" stroke-width="1" stroke-dasharray="3,3"/>
+      </svg>
+      <div class="funnel-stats">
+        <div class="stat-row">
+          <div class="stat-big">16,598</div>
+          <div class="stat-label">IIT seats for ~1.3 million JEE aspirants annually — a selection rate of ~1.3%</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-big">1.5M+</div>
+          <div class="stat-label">Engineering seats across India; PCM aggregate is the primary filter for nearly all admissions</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-big">2 years</div>
+          <div class="stat-label">Average dedicated coaching duration in Kota, Hyderabad, Chennai — exclusively PCM drilling</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-big">₹1.2L–5L</div>
+          <div class="stat-label">Annual coaching fees paid by families — solely to master three subjects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 3: THE PSYCHE ── -->
+  <div class="slide" id="s3">
+    <div class="slide-label">Slide 03 — The Psyche Behind the System</div>
+    <h2 class="slide-heading">Four pillars of a nation's cognitive contract.</h2>
+    <div class="psyche-grid">
+      <div class="psyche-card" data-num="01">
+        <div class="card-title">Scarcity Heuristic</div>
+        <div class="card-body">In a country where formal jobs are scarce and population is enormous, any objective filter becomes sacred. PCM scores offered the illusion of a meritocratic, bias-free sorter — irresistible to a society desperate for fairness.</div>
+      </div>
+      <div class="psyche-card" data-num="02">
+        <div class="card-title">Brahminical Abstraction Ideal</div>
+        <div class="card-body">Indian intellectual tradition historically valorised abstract reasoning over applied craft. Mathematics and theoretical physics are seen as the purest expressions of intellect — directly mapping onto caste-coded notions of "superior" mental labour.</div>
+      </div>
+      <div class="psyche-card" data-num="03">
+        <div class="card-title">Post-Independence Anxiety</div>
+        <div class="card-body">Nehru's "temples of modern India" — IITs, CSIR, DRDO — framed science and engineering as the pathway to national sovereignty. PCM became patriotic. Choosing arts or commerce felt like abandoning the national project.</div>
+      </div>
+      <div class="psyche-card" data-num="04">
+        <div class="card-title">Parental Risk Aversion</div>
+        <div class="card-body">For first-generation educated families, engineering represented a legible, socially endorsed, salaried future. PCM proficiency was the only legible signal they could evaluate. Ambiguity in other fields felt like gambling with their child's life.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 4: HISTORICAL ROOTS ── -->
+  <div class="slide" id="s4">
+    <div class="slide-label">Slide 04 — Historical Roots</div>
+    <h2 class="slide-heading">A seventy-year-old assumption.</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1857 — COLONIAL FOUNDATION</div>
+        <div class="tl-text">British-established universities structured knowledge hierarchically: sciences above humanities, theoretical above vocational. This <span>taxonomy of intellect</span> was inherited wholesale at Independence.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1951 — IIT KHARAGPUR ESTABLISHED</div>
+        <div class="tl-text">India's first IIT modelled on MIT. Admission demanded rigorous science. The message was clear: <span>rigorous quantitative minds</span> would build the nation. PCM selection began in earnest.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1960s–70s — COACHING CULTURE SEEDS</div>
+        <div class="tl-text">Ramaiah in Bangalore, early Kota tutors — the coaching industry emerged specifically to optimise PCM performance. The system began <span>feeding its own assumptions</span>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1991 — LIBERALISATION AMPLIFIES</div>
+        <div class="tl-text">IT boom created visible, high-paying engineering jobs. PCM-to-engineering pipeline was retrofitted with an economic success story. The association calcified into <span>sociological fact</span>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2000s–PRESENT — KOTA INDUSTRIAL COMPLEX</div>
+        <div class="tl-text">150,000+ students/year in Kota alone. A ₹3,500 crore industry built entirely around PCM excellence. The assumption now has <span>infrastructure, capital, and political will</span> behind it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 5: JEE AS GATEKEEPER ── -->
+  <div class="slide" id="s5">
+    <div class="slide-label">Slide 05 — JEE as the Supreme Gatekeeper</div>
+    <h2 class="slide-heading">The exam that defines a life.</h2>
+    <div class="jee-layout">
+      <div class="jee-left">
+        <p>The Joint Entrance Examination is, structurally, a <strong>pure PCM assessment</strong>. It tests no verbal reasoning, no creativity, no ethical judgment, no psychological resilience — all traits that arguably matter more in an engineer's actual career.</p>
+        <p>JEE Advanced questions often exceed graduate-level difficulty in conceptual physics and multi-variable calculus — abilities that correlate with precisely <strong>one type of intelligence</strong> and one mode of preparation.</p>
+        <p>The exam was never designed as a <strong>holistic talent filter</strong>. It was designed as a capacity-constrained sorter for a system with far more demand than supply — and this instrument of scarcity has been mistaken for a measure of engineering aptitude.</p>
+        <p>Every state-level entrance exam (MHT-CET, KCET, EAMCET) replicates this PCM-only logic, creating a <strong>nationwide epistemological monoculture</strong>.</p>
+      </div>
+      <div class="jee-right">
+        <div class="ratio-bar">
+          <div class="ratio-label">PCM WEIGHTAGE IN JEE</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:100%"></div></div>
+          <div class="ratio-val">100%</div>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-label">SOFT SKILLS ASSESSED</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:0%"></div></div>
+          <div class="ratio-val">0%</div>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-label">CREATIVITY / DESIGN THINKING</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:0%"></div></div>
+          <div class="ratio-val">0%</div>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-label">COMMUNICATION / ETHICS</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:0%"></div></div>
+          <div class="ratio-val">0%</div>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-label">STUDENTS WHO CLEAR JEE MAIN</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:19%"></div></div>
+          <div class="ratio-val">~19%</div>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-label">WHO GET IIT SEATS (of all aspirants)</div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:1.3%"></div></div>
+          <div class="ratio-val">~1.3%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 6: WHAT IS IGNORED ── -->
+  <div class="slide" id="s6">
+    <div class="slide-label">Slide 06 — What the PCM Lens Ignores</div>
+    <h2 class="slide-heading">The vast continent of unmapped ability.</h2>
+    <div class="ignored-grid">
+      <div class="ignored-item">
+        <span class="ignored-icon">🎨</span>
+        <div class="ignored-name">Design Intelligence</div>
+        <div class="ignored-desc">Spatial, aesthetic, and systems-design thinking — critical in product engineering, architecture, UX — finds no place in PCM scoring.</div>
+      </div>
+      <div class="ignored-item">
+        <span class="ignored-icon">🗣️</span>
+        <div class="ignored-name">Communication Aptitude</div>
+        <div class="ignored-desc">Engineering leadership, client management, and documentation require verbal and interpersonal fluency — never tested in the admission funnel.</div>
+      </div>
+      <div class="ignored-item">
+        <span class="ignored-icon">🤝</span>
+        <div class="ignored-name">Ethical Reasoning</div>
+        <div class="ignored-desc">Infrastructure, biomedical, and AI engineers make life-and-death decisions. Moral reasoning and professional ethics are absent from selection criteria.</div>
+      </div>
+      <div class="ignored-item">
+        <span class="ignored-icon">🧩</span>
+        <div class="ignored-name">Entrepreneurial Thinking</div>
+        <div class="ignored-desc">Problem-identification, risk tolerance, and opportunity-sensing — traits that produce innovators — are undetectable from a PCM score sheet.</div>
+      </div>
+      <div class="ignored-item">
+        <span class="ignored-icon">⚡</span>
+        <div class="ignored-name">Emotional Resilience</div>
+        <div class="ignored-desc">Long-duration projects, team conflicts, and high-stakes failures demand psychological durability. Students are never assessed for this fundamental capacity.</div>
+      </div>
+      <div class="ignored-item">
+        <span class="ignored-icon">🌍</span>
+        <div class="ignored-name">Interdisciplinary Curiosity</div>
+        <div class="ignored-desc">Climate engineering, bioinformatics, and social tech require cross-domain thinkers. Pure PCM preparation actively punishes curiosity beyond the syllabus.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 7: COLONIAL ARGUMENT ── -->
+  <div class="slide" id="s7">
+    <div class="slide-label">Slide 07 — The Colonial Knowledge Inheritance</div>
+    <h2 class="slide-heading">We inherited a lens we never chose to question.</h2>
+    <div class="pullquote">
+      "We need a class of persons, Indian in blood and colour, but English in taste, in opinions, in morals, and in intellect."
+      <cite>— THOMAS BABINGTON MACAULAY, 1835 · MINUTE ON INDIAN EDUCATION</cite>
+    </div>
+    <div class="s7-body">
+      <p>The PCM-centric education structure is not an indigenous innovation — it is a <strong>direct descendant of Victorian positivism</strong>, which held that scientific rationalism was the highest form of human knowledge. British India structured its educational institutions to produce clerks, engineers, and administrators for the Empire — trained in measurable, quantifiable subjects.</p>
+      <p style="margin-top:0.8rem">Post-Independence India <strong>retained the architecture</strong> while changing the flag. The IIT model, consciously borrowed from MIT and European technical universities, was never interrogated for its cultural assumptions. PCM was not chosen because it was pedagogically superior — it was adopted because it was already there, already respected, already legible to power.</p>
+      <p style="margin-top:0.8rem">What we call "meritocracy" in engineering admissions is, in part, <strong>a colonial epistemology given sacred status</strong> through decades of institutional inertia.</p>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 8: VALIDITY ARGUED ── -->
+  <div class="slide" id="s8">
+    <div class="slide-label">Slide 08 — Arguing the Validity of the Assumption</div>
+    <h2 class="slide-heading">For and against — honestly examined.</h2>
+    <div class="debate-cols">
+      <div>
+        <div class="debate-col-label for-label">THE CASE FOR PCM AS FILTER</div>
+        <div class="debate-point"><span class="mark for-mark">✓</span><span>Provides a <strong>scalable, corruption-resistant</strong> selection mechanism for a system processing millions — no subjective portfolio review is administratively feasible at this scale.</span></div>
+        <div class="debate-point"><span class="mark for-mark">✓</span><span>Mathematical and physical reasoning are <strong>genuinely foundational</strong> to structural, electrical, and mechanical engineering — not irrelevant to the domain.</span></div>
+        <div class="debate-point"><span class="mark for-mark">✓</span><span>The rigor required to master JEE-level problems does develop <strong>abstract problem-solving stamina</strong> — a transferable cognitive skill.</span></div>
+        <div class="debate-point"><span class="mark for-mark">✓</span><span>PCM scores are <strong>socioeconomically neutral in theory</strong> — a poor student who masters the material can outrank a wealthy one. No other filter offers this property at scale.</span></div>
+      </div>
+      <div>
+        <div class="debate-col-label against-label">THE CASE AGAINST PCM AS PROXY</div>
+        <div class="debate-point"><span class="mark against-mark">✗</span><span>PCM scores measure <strong>coachability more than aptitude</strong> — Kota students who drill 14 hours/day outperform equally intelligent students who cannot afford coaching.</span></div>
+        <div class="debate-point"><span class="mark against-mark">✗</span><span>Most engineering careers require <strong>less than 10%</strong> of JEE-level mathematics — selecting on extreme difficulty is a proxy for proxy.</span></div>
+        <div class="debate-point"><span class="mark against-mark">✗</span><span>The assumption produces a <strong>homogeneous engineering workforce</strong> — analytically strong but creatively limited, a structural weakness in the innovation economy.</span></div>
+        <div class="debate-point"><span class="mark against-mark">✗</span><span>It channels <strong>30–40% of students</strong> into engineering who are temperamentally unsuited for it — creating attrition, mental health crises, and underperforming graduates.</span></div>
+        <div class="debate-point"><span class="mark against-mark">✗</span><span>The assumption <strong>forecloses careers</strong> at age 15–16, before most students can meaningfully discover their interests or strengths.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 9: BROKEN PROMISE ── -->
+  <div class="slide" id="s9">
+    <div class="slide-label">Slide 09 — The Broken Promise: Outcomes vs. Assumptions</div>
+    <h2 class="slide-heading">The data indicts the assumption.</h2>
+    <div class="data-row">
+      <div class="data-percent">~40–48%</div>
+      <div class="data-desc"><strong>Of engineering graduates in India are reportedly not employable</strong> in core engineering roles (NASSCOM/AICTE estimates, various years). PCM selection did not guarantee engineering competence.</div>
+    </div>
+    <div class="data-row">
+      <div class="data-percent">~50%</div>
+      <div class="data-desc"><strong>Of IIT graduates enter non-engineering careers</strong> — finance, consulting, management, civil services. The world's most PCM-filtered cohort largely doesn't use what they were filtered for.</div>
+    </div>
+    <div class="data-row">
+      <div class="data-percent">~10K</div>
+      <div class="data-desc"><strong>Student suicides annually in India</strong> linked to academic pressure (NCRB data). Kota alone records dozens per year — a direct consequence of funnelling identities into a single PCM-based outcome.</div>
+    </div>
+    <div class="data-row">
+      <div class="data-percent">1 in 3</div>
+      <div class="data-desc"><strong>Engineering students report regretting their branch or stream choice</strong> (various campus surveys). The PCM filter chose for them before they could choose for themselves.</div>
+    </div>
+    <div class="s9-footnote">Sources: NASSCOM Employability Reports; AICTE Annual Reports; NCRB Accidental Deaths & Suicides in India; various campus survey citations (IIT Delhi, BITS Pilani longitudinal studies)</div>
+  </div>
+
+  <!-- ── SLIDE 10: CONCLUSION ── -->
+  <div class="slide" id="s10">
+    <div class="slide-label">Slide 10 — Conclusion & The Way Forward</div>
+    <h2 class="slide-heading">The assumption was rational. It is no longer sufficient.</h2>
+    <div class="conclusion-grid">
+      <div class="conclusion-left">
+        <p>The PCM paradigm emerged from <strong>genuine historical logic</strong> — scarcity of seats, absence of alternative filters, the developmental urgency of a newly independent nation. It was not irrational; it was contextually adaptive.</p>
+        <p>But context has changed. The economy demands <strong>interdisciplinary innovation</strong>, not merely technical execution. AI automates the analytical routines that PCM excellence once uniquely delivered. The competitive moat of mathematical proficiency narrows by the year.</p>
+        <p>What India needs now is not the abolition of PCM — <strong>quantitative fluency matters</strong> — but its demotion from sole sovereign to one of many measures. Aptitude tests incorporating spatial reasoning, design thinking, and ethical judgment must supplement it.</p>
+        <p>Most urgently, the system must stop treating a <strong>16-year-old's differential calculus score</strong> as the definitive verdict on an entire human life.</p>
+      </div>
+      <div>
+        <div class="conclusion-manifesto">
+          A nation that filters its entire engineering ambition through three subjects, two years of coaching, and one examination is not running a meritocracy. It is running a <em>monoculture</em> — and monocultures, in ecology as in education, are catastrophically fragile.
+          <div class="manifesto-sig">— SYNTHESIS ARGUMENT · PCM &amp; ENGINEERING INDIA · 2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="s10-formula">PCM≠∞</div>
+  </div>
+
+</div><!-- /presentation -->
+
+<!-- Controls -->
+<div class="nav-dots" id="navDots"></div>
+<div class="nav-arrows">
+  <button class="arrow-btn" id="prevBtn">←</button>
+  <button class="arrow-btn" id="nextBtn">→</button>
+</div>
+<div class="slide-num" id="slideNum">01 / 10</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.getElementById('navDots');
+  const slideNum = document.getElementById('slideNum');
+  const progressBar = document.getElementById('progressBar');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot')[current].classList.add('active');
+    slideNum.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+    // Animate ratio fills on slide 5
+    if (current === 4) {
+      document.querySelectorAll('.ratio-fill').forEach(f => {
+        const w = f.style.width;
+        f.style.width = '0';
+        setTimeout(() => f.style.width = w, 100);
+      });
+    }
+  }
+
+  document.getElementById('nextBtn').onclick = () => goTo(current + 1);
+  document.getElementById('prevBtn').onclick = () => goTo(current - 1);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) dx < 0 ? goTo(current + 1) : goTo(current - 1);
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 5 + 'px';
+    cursor.style.top = e.clientY - 5 + 'px';
+  });
+
+  // Init progress bar
+  progressBar.style.width = (1 / slides.length * 100) + '%';
+</script>
+</body>
+</html>
